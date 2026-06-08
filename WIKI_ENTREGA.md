@@ -183,9 +183,6 @@ Ejecutamos las pruebas con `mvn clean test` y generamos el reporte mediante `mvn
 ### Evidencia del Reporte
 A continuación se adjuntan las capturas del reporte HTML de JaCoCo que demuestran el porcentaje y las líneas cubiertas:
 
-> [!NOTE]
-> *Reemplaza la URL a continuación con la ruta real a tu captura de pantalla de JaCoCo en tu repositorio de GitHub para que se visualice correctamente en la Wiki.*
-
 #### Tablero General de Cobertura JaCoCo
 ![Tablero General de Cobertura JaCoCo](https://github.com/Daniel19902/actividad3-testing/blob/main/img/jacoco_report.png?raw=true)
 
@@ -209,4 +206,4 @@ Ver más detalles en la bitácora de [defectos.md](https://github.com/Daniel1990
 ### 3. ¿Cómo mejorarías la clase `Registry` para facilitar su prueba?
 - **Inyección de Dependencias para el Almacenamiento:** Actualmente, el `Set` de duplicados está en memoria dentro de la misma clase. Para hacerlo escalable e integrable con una base de datos real, podemos definir una interfaz de repositorio (ej. `VoterRepository`) en la capa de dominio. Esto nos permitiría inyectar un doble de prueba (Mock/Fake) en el test y un adaptador de base de datos en producción, cumpliendo así con el principio de inversión de dependencias.
 - **Validación del Objeto Persona mediante un Factory:** Podríamos mover las validaciones básicas de la estructura (como ID no negativo y rango de edad válido) al constructor del objeto `Person` o utilizar un validador propio para evitar instanciar personas inconsistentes.
-```
+
