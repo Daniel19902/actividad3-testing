@@ -6,7 +6,6 @@ Este archivo contiene toda la documentación necesaria para la entrega del talle
 **Título de la Wiki:** Home (o Inicio)
 **Contenido:**
 
-```markdown
 # Taller de Pruebas Unitarias - Registraduría Electoral
 
 Bienvenido a la documentación oficial de la entrega del taller de **Testing y Validación de Software**. En este proyecto aplicamos los conceptos fundamentales de pruebas unitarias sobre una arquitectura limpia.
@@ -23,16 +22,16 @@ El taller cubre:
 - **Medición de Cobertura con JaCoCo:** Análisis cuantitativo del código ejercitado en las pruebas.
 
 ## Enlaces Rápidos al Código Principal
-- 📁 [Directorio del Proyecto en GitHub](https://github.com/Daniel19902/actividad3-testing/tree/main/pruebasunitarias)
-- 📄 [Clase Principal de Servicio - Registry.java](https://github.com/Daniel19902/actividad3-testing/blob/main/pruebasunitarias/src/main/java/edu/unisabana/tyvs/domain/service/Registry.java)
-- 🧪 [Clase de Pruebas Unitarias - RegistryTest.java](https://github.com/Daniel19902/actividad3-testing/blob/main/pruebasunitarias/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java)
-```
----
+- [Directorio del Proyecto en GitHub](https://github.com/Daniel19902/actividad3-testing/tree/main/pruebasunitarias)
+- [Clase Principal de Servicio - Registry.java](https://github.com/Daniel19902/actividad3-testing/blob/main/pruebasunitarias/src/main/java/edu/unisabana/tyvs/domain/service/Registry.java)
+- [Clase de Pruebas Unitarias - RegistryTest.java](https://github.com/Daniel19902/actividad3-testing/blob/main/pruebasunitarias/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java)
+
+
 ## 📄 PÁGINA 2: TDD (Red -> Green -> Refactor)
 **Título de la Wiki:** TDD - Historia de Desarrollo
 **Contenido:**
 
-```markdown
+
 # Historia de Desarrollo Guiado por Pruebas (TDD)
 
 El desarrollo del servicio `Registry` se llevó a cabo siguiendo el ciclo clásico **Rojo -> Verde -> Refactorizar**. A continuación, se detallan tres iteraciones representativas de este proceso:
@@ -67,14 +66,11 @@ El desarrollo del servicio `Registry` se llevó a cabo siguiendo el ciclo clási
    registeredIds.add(p.getId());
    ```
 3. **Refactor:** Aseguramos que la inserción en el conjunto de datos ocurra únicamente **después** de pasar el resto de validaciones de dominio.
-```
 
----
 ## 📄 PÁGINA 3: Patrón AAA
 **Título de la Wiki:** Patrón AAA
 **Contenido:**
 
-```markdown
 # Patrón AAA (Arrange – Act – Assert)
 
 Para garantizar la legibilidad y mantenimiento de nuestras pruebas unitarias, estructuramos cada método siguiendo el patrón AAA (Arrange - Act - Assert).
@@ -101,14 +97,12 @@ public void shouldRejectDeadPerson() {
 1. **Separación Visual:** Usamos bloques separados y comentarios explicativos en cada fase del test.
 2. **Aislamiento:** Cada caso instancia su propio [Registry.java](https://github.com/Daniel19902/actividad3-testing/blob/main/pruebasunitarias/src/main/java/edu/unisabana/tyvs/domain/service/Registry.java) para evitar efectos colaterales de otros tests.
 3. **Nombres Declarativos:** Métodos nombrados siguiendo el estándar `should[Resultado]When[Escenario]`.
-```
 
 ---
 ## 📄 PÁGINA 4: Clases de Equivalencia y Valores Límite
 **Título de la Wiki:** Clases de Equivalencia y Valores Límite
 **Contenido:**
 
-```markdown
 # Clases de Equivalencia y Valores Límite
 
 Para validar sistemáticamente el comportamiento del servicio de la Registraduría sin redundancia, implementamos la técnica de partición por equivalencia y análisis de valores límite.
@@ -129,14 +123,13 @@ Para validar sistemáticamente el comportamiento del servicio de la Registradur�
 | `shouldAcceptMaxAge120` | `age = 120` | `VALID` | Borde superior de edad legal (120 años) | [Ver Test](https://github.com/Daniel19902/actividad3-testing/blob/main/pruebasunitarias/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L48-L62) |
 | `shouldRejectInvalidAgeOver120` | `age = 121` | `INVALID_AGE` | Borde superior no válido de edad | [Ver Test](https://github.com/Daniel19902/actividad3-testing/blob/main/pruebasunitarias/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L138-L153) |
 | `shouldRejectDuplicatedId` | ID `501` duplicado | `DUPLICATED` | Validación de unicidad de inscripción | [Ver Test](https://github.com/Daniel19902/actividad3-testing/blob/main/pruebasunitarias/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L186-L203) |
-```
+
 
 ---
 ## 📄 PÁGINA 5: BDD (Given-When-Then)
 **Título de la Wiki:** Escenarios BDD
 **Contenido:**
 
-```markdown
 # Especificación de Comportamiento (BDD)
 
 Diseñamos los escenarios en formato Given–When–Then para asegurar que las pruebas de negocio sean autoexplicativas y mantengan una trazabilidad directa con los requisitos.
@@ -170,14 +163,13 @@ Diseñamos los escenarios en formato Given–When–Then para asegurar que las p
 - **When** (Cuando) intento registrarla.
 - **Then** (Entonces) el resultado debe ser `INVALID_AGE`.
 - *Implementación:* [shouldRejectInvalidAgeNegative()](https://github.com/Daniel19902/actividad3-testing/blob/main/pruebasunitarias/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L122-L136) y [shouldRejectInvalidAgeOver120()](https://github.com/Daniel19902/actividad3-testing/blob/main/pruebasunitarias/src/test/java/edu/unisabana/tyvs/domain/service/RegistryTest.java#L138-L153)
-```
+
 
 ---
 ## 📄 PÁGINA 6: Resultados y Reflexión
 **Título de la Wiki:** Resultados y Reflexión Final
 **Contenido:**
 
-```markdown
 # Resultados de Cobertura y Reflexión Técnica
 
 ## Cobertura de Código con JaCoCo
@@ -200,7 +192,6 @@ A continuación se adjuntan las capturas del reporte HTML de JaCoCo que demuestr
 #### Cobertura del Servicio Registry (100%)
 ![Detalle de Cobertura en Registry](https://github.com/Daniel19902/actividad3-testing/blob/main/img/jacoco_registry.png?raw=true)
 
----
 
 ## Reflexión Final
 
